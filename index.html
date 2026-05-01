@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiled Social Media Page Requisition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .checkbox-group {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Compiled Social Media Page Requisition</h1>
+        
+        <form id="socialMediaForm">
+            <!-- Full Name Field -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    name="fullName" 
+                    maxlength="50" 
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+            
+            <!-- Age Field -->
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    name="age" 
+                    min="1" 
+                    max="120" 
+                    placeholder="Enter your age"
+                    required
+                >
+            </div>
+            
+            <!-- Social Media Checkbox Menu -->
+            <div class="form-group">
+                <label>Social Media Platforms</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="facebook" 
+                            name="platforms" 
+                            value="Facebook"
+                        >
+                        <label for="facebook">Facebook</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="instagram" 
+                            name="platforms" 
+                            value="Instagram"
+                        >
+                        <label for="instagram">Instagram</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="tiktok" 
+                            name="platforms" 
+                            value="TikTok"
+                        >
+                        <label for="tiktok">TikTok</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="twitter" 
+                            name="platforms" 
+                            value="Twitter"
+                        >
+                        <label for="twitter">Twitter</label>
+                    </div>
+                    
+                    <div class="checkbox-item">
+                        <input 
+                            type="checkbox" 
+                            id="xiaohongshu" 
+                            name="platforms" 
+                            value="XiaoHongShu"
+                        >
+                        <label for="xiaohongshu">XiaoHongShu</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('socialMediaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const age = document.getElementById('age').value;
+            const platforms = Array.from(document.querySelectorAll('input[name="platforms"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            console.log('Form submitted:');
+            console.log('Full Name:', fullName);
+            console.log('Age:', age);
+            console.log('Selected Platforms:', platforms);
+            
+            alert(`Thank you ${fullName}! Your form has been submitted.\nAge: ${age}\nSelected Platforms: ${platforms.join(', ') || 'None'}`);
+        });
+    </script>
+</body>
+</html>
